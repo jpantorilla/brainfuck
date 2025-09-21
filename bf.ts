@@ -58,9 +58,10 @@ function tokenize(input: string): Token[] {
         }
         break
       }
-      case '.': tokens.push({ kind: "io" }); break
       case '[': tokens.push({ kind: "jmp_fwd", index: 0 }); break
       case ']': tokens.push({ kind: "jmp_bck", index: 0 }); break
+      case '.': tokens.push({ kind: "io" }); break
+      case ',': break // `input` not inplemented
     }
   }
 
@@ -106,7 +107,7 @@ function tokenize(input: string): Token[] {
   return tokens
 }
 
-export function bf(content: string, debug = false): string {
+export default function bf(content: string, debug = false): string {
   const tokens = tokenize(content)
   if (debug) {
     const padding = 18
